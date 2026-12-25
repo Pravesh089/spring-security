@@ -1,3 +1,17 @@
 spring:
   application:
-    name: springsecuritysec2
+    name: "${SPRING_APP_NAME: eazybankbackend2}"
+
+  security:
+    user:
+      name: "pravesh"
+      password: "pwd123"
+
+logging:
+  pattern:
+    console: "${LOG_PATTERN_CONSOLE: %green(%d{HH:mm:ss}) %blue(%-5level) %red([%thread]) %yellow(%logger{36}) - %msg%n}"
+
+  level:
+    org:
+      springframework:
+        security: "TRACE"
