@@ -16,7 +16,9 @@ public class ProjectSecurityConfig {
 	@Order(SecurityFilterProperties.BASIC_AUTH_ORDER)
 	SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) {
 		System.err.println("INSIDE THE USER SPECIFIED BEAN!!");
-		http.authorizeHttpRequests((requests) -> requests.anyRequest().authenticated());
+		http.authorizeHttpRequests((requests) -> requests
+				.requestMatchers("/myAccount", "/updateAccount", "/myBalance", "/myCards", "/myLoans").authenticated()
+				.requestMatchers("/notices", "/contact", "/error").permitAll());
 		http.formLogin(withDefaults());
 		http.httpBasic(withDefaults());
 		return http.build();
