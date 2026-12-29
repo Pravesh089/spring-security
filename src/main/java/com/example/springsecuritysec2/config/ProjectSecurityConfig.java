@@ -21,6 +21,8 @@ public class ProjectSecurityConfig {
 				.requestMatchers("/notices", "/contact", "/error").permitAll());
 		http.formLogin(withDefaults());
 		http.httpBasic(withDefaults());
+//		http.formLogin(formLoginConfigurer -> formLoginConfigurer.disable());
+//		http.httpBasic(httpSecurityHttpBasicConfigurer -> httpSecurityHttpBasicConfigurer.disable());
 		return http.build();
 	}
 
